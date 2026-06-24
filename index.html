@@ -394,10 +394,10 @@ function renderLegs() {
         <button class="leg-remove" onclick="removeLeg(${i})">✕</button>
       </div>
       <div class="toggle-row" style="margin-bottom:6px">
-        <button class="toggle-btn ${leg.type==='call'?'active-call':''}" onclick="setLegProp(${i},'type','call')">Call</button>
-        <button class="toggle-btn ${leg.type==='put'?'active-put':''}" onclick="setLegProp(${i},'type','put')">Put</button>
-        <button class="toggle-btn ${leg.direction==='long'?'active-long':''}" onclick="setLegProp(${i},'direction','long')">Long</button>
-        <button class="toggle-btn ${leg.direction==='short'?'active-short':''}" onclick="setLegProp(${i},'direction','short')">Short</button>
+        <button class="toggle-btn ${leg.type==='call'?'active-call':''}" onclick="setLegProp(${i},'type','call',true)">Call</button>
+        <button class="toggle-btn ${leg.type==='put'?'active-put':''}" onclick="setLegProp(${i},'type','put',true)">Put</button>
+        <button class="toggle-btn ${leg.direction==='long'?'active-long':''}" onclick="setLegProp(${i},'direction','long',true)">Long</button>
+        <button class="toggle-btn ${leg.direction==='short'?'active-short':''}" onclick="setLegProp(${i},'direction','short',true)">Short</button>
       </div>
       <div class="leg-row">
         <div class="leg-field">
@@ -428,7 +428,23 @@ function addLeg() {
 
 function removeLeg(i) { legs.splice(i,1); renderLegs(); }
 
-function setLegProp(i, prop, val) { legs[i][prop] = val; renderLegs(); }
+function setLegProp(i, prop, val, rebuildDOM=false) {
+  legs[i][prop] = val;
+  if (rebuildDOM) {
+    renderLegs();
+  } else {
+    // just update badge label and re-render chart, leave inputs alone
+    const cards = document.getElementById('leg-list').querySelectorAll('.leg-card');
+    if (cards[i]) {
+      const badge = cards[i].querySelector('.leg-badge');
+      if (badge) {
+        badge.className = `leg-badge ${legs[i].type} ${legs[i].direction}`;
+        badge.textContent = `${legs[i].direction.toUpperCase()} ${legs[i].type.toUpperCase()}`;
+      }
+    }
+    render();
+  }
+}
 
 // ── PRESETS ──
 const presets = {
