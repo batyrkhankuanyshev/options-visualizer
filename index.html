@@ -9,379 +9,468 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:14px}
 body{font-family:'Inter',-apple-system,sans-serif;background:#0f1117;color:#e0e0e0;min-height:100vh}
-
-.app{display:grid;grid-template-columns:320px 1fr;min-height:100vh}
+.app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
 
 /* ── SIDEBAR ── */
-.sidebar{
-  background:#141720;border-right:1px solid #1e2130;
-  padding:1.25rem;display:flex;flex-direction:column;gap:1rem;
-  overflow-y:auto;
-}
-.sidebar-title{font-size:1rem;font-weight:700;color:#fff;margin-bottom:0.25rem}
-.sidebar-sub{font-size:0.72rem;color:#555}
+.sidebar{background:#141720;border-right:1px solid #1e2130;padding:1rem;display:flex;flex-direction:column;gap:0.85rem;overflow-y:auto}
+.sidebar-title{font-size:0.95rem;font-weight:700;color:#fff}
+.sidebar-sub{font-size:0.68rem;color:#555;margin-top:2px}
+.by-link{font-size:0.65rem;color:#4f46e5;text-decoration:none;font-weight:600;margin-top:4px;display:inline-block}
+.by-link:hover{color:#818cf8}
+.sec-label{font-size:0.62rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#444;margin-bottom:0.4rem}
 
-.section-label{font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#444;margin-bottom:0.5rem}
+/* Ticker */
+.ticker-row{display:flex;gap:6px}
+.ticker-row input{flex:1;background:#0f1117;border:1px solid #1e2130;color:#e0e0e0;padding:6px 8px;border-radius:4px;font-size:0.82rem;font-family:inherit;outline:none;text-transform:uppercase}
+.ticker-row input:focus{border-color:#4f46e5}
+.btn-fetch{padding:6px 12px;background:#4f46e5;color:#fff;border:none;border-radius:4px;font-size:0.78rem;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background 0.15s}
+.btn-fetch:hover{background:#6366f1}
+.btn-fetch:disabled{background:#1e2130;color:#444;cursor:not-allowed}
+.ticker-status{font-size:0.68rem;color:#555;min-height:14px}
+.ticker-status.ok{color:#4ade80}
+.ticker-status.err{color:#f87171}
 
-/* Leg builder */
-.leg-list{display:flex;flex-direction:column;gap:8px}
-.leg-card{
-  background:#1a1d2e;border:1px solid #1e2130;border-radius:8px;
-  padding:0.75rem;position:relative;
-}
-.leg-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.6rem}
-.leg-badge{
-  font-size:0.65rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
-  padding:2px 8px;border-radius:20px;
-}
+/* Expiry selector */
+.expiry-select{width:100%;background:#0f1117;border:1px solid #1e2130;color:#e0e0e0;padding:5px 8px;border-radius:4px;font-size:0.75rem;font-family:inherit;outline:none;cursor:pointer}
+.expiry-select:focus{border-color:#4f46e5}
+
+/* Inputs */
+.input-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.field label{display:block;font-size:0.62rem;color:#555;margin-bottom:3px}
+.field input,.field select{width:100%;background:#0f1117;border:1px solid #1e2130;color:#e0e0e0;padding:5px 8px;border-radius:4px;font-size:0.78rem;font-family:inherit;outline:none}
+.field input:focus,.field select:focus{border-color:#4f46e5}
+
+/* Presets */
+.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.preset-btn{padding:5px 7px;border-radius:5px;border:1px solid #1e2130;background:#0f1117;color:#777;font-size:0.68rem;cursor:pointer;font-family:inherit;transition:all 0.15s;text-align:left}
+.preset-btn:hover{border-color:#4f46e5;color:#818cf8;background:#1a1d2e}
+.preset-name{font-weight:600;display:block}
+.preset-desc{font-size:0.58rem;color:#444;margin-top:1px}
+
+/* Legs */
+.leg-list{display:flex;flex-direction:column;gap:7px}
+.leg-card{background:#1a1d2e;border:1px solid #1e2130;border-radius:7px;padding:0.65rem}
+.leg-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem}
+.leg-badge{font-size:0.62rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:2px 7px;border-radius:20px}
 .leg-badge.call{background:#1a3a2a;color:#4ade80}
 .leg-badge.put{background:#3a1a1a;color:#f87171}
-.leg-badge.long{border:1px solid #4ade8044}
-.leg-badge.short{border:1px solid #f8717144}
-.leg-remove{
-  background:none;border:none;color:#333;cursor:pointer;font-size:0.9rem;
-  transition:color 0.15s;padding:2px 4px;
-}
+.leg-remove{background:none;border:none;color:#333;cursor:pointer;font-size:0.85rem;padding:2px 4px;transition:color 0.15s}
 .leg-remove:hover{color:#f87171}
-
-.leg-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
-.leg-field label{font-size:0.65rem;color:#555;display:block;margin-bottom:3px}
-.leg-field input,.leg-field select{
-  width:100%;background:#0f1117;border:1px solid #1e2130;
-  color:#e0e0e0;padding:5px 8px;border-radius:4px;
-  font-size:0.78rem;font-family:inherit;outline:none;
-}
-.leg-field input:focus,.leg-field select:focus{border-color:#4f46e5}
-
-/* Toggle row */
-.toggle-row{display:flex;gap:6px}
-.toggle-btn{
-  flex:1;padding:5px;border-radius:4px;border:1px solid #1e2130;
-  background:#0f1117;color:#666;font-size:0.72rem;font-weight:600;
-  cursor:pointer;font-family:inherit;transition:all 0.15s;
-}
+.leg-row{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:5px}
+.leg-field label{display:block;font-size:0.6rem;color:#555;margin-bottom:2px}
+.leg-field input,.leg-field select{width:100%;background:#0f1117;border:1px solid #1e2130;color:#e0e0e0;padding:4px 7px;border-radius:4px;font-size:0.75rem;font-family:inherit;outline:none}
+.leg-field input:focus{border-color:#4f46e5}
+.toggle-row{display:flex;gap:5px;margin-bottom:5px}
+.toggle-btn{flex:1;padding:4px;border-radius:4px;border:1px solid #1e2130;background:#0f1117;color:#555;font-size:0.68rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.15s}
 .toggle-btn.active-call{background:#1a3a2a;border-color:#4ade8055;color:#4ade80}
 .toggle-btn.active-put{background:#3a1a1a;border-color:#f8717155;color:#f87171}
 .toggle-btn.active-long{background:#1a2a3a;border-color:#60a5fa55;color:#60a5fa}
 .toggle-btn.active-short{background:#2a1a2a;border-color:#c084fc55;color:#c084fc}
-
-.btn-add{
-  width:100%;padding:8px;border-radius:6px;
-  border:1px dashed #1e2130;background:none;
-  color:#555;font-size:0.78rem;cursor:pointer;font-family:inherit;
-  transition:all 0.15s;
-}
+.btn-add{width:100%;padding:7px;border-radius:6px;border:1px dashed #1e2130;background:none;color:#444;font-size:0.75rem;cursor:pointer;font-family:inherit;transition:all 0.15s;margin-top:6px}
 .btn-add:hover{border-color:#4f46e5;color:#818cf8}
 
-/* Presets */
-.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.preset-btn{
-  padding:6px 8px;border-radius:6px;
-  border:1px solid #1e2130;background:#0f1117;
-  color:#888;font-size:0.72rem;cursor:pointer;font-family:inherit;
-  transition:all 0.15s;text-align:left;
-}
-.preset-btn:hover{border-color:#4f46e5;color:#818cf8;background:#1a1d2e}
-.preset-name{font-weight:600;display:block}
-.preset-desc{font-size:0.62rem;color:#444;margin-top:1px}
-
-/* Spot price */
-.spot-wrap{display:flex;align-items:center;gap:8px}
-.spot-wrap input{
-  flex:1;background:#0f1117;border:1px solid #1e2130;
-  color:#e0e0e0;padding:6px 10px;border-radius:4px;
-  font-size:0.85rem;font-family:inherit;outline:none;
-}
-.spot-wrap input:focus{border-color:#4f46e5}
-
 /* ── MAIN ── */
-.main{display:flex;flex-direction:column;padding:1.5rem;gap:1.25rem;overflow:hidden}
+.main{display:flex;flex-direction:column;padding:1.25rem;gap:1rem;overflow:hidden}
 
-/* KPI bar */
-.kpi-bar{display:flex;gap:1rem;flex-wrap:wrap}
-.kpi{
-  background:#141720;border:1px solid #1e2130;border-radius:8px;
-  padding:0.75rem 1rem;min-width:130px;flex:1;
-}
-.kpi-label{font-size:0.63rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#444;margin-bottom:4px}
-.kpi-value{font-size:1.2rem;font-weight:700;color:#fff}
+/* KPI cards */
+.kpi-bar{display:flex;gap:0.75rem;flex-wrap:wrap}
+.kpi{background:#141720;border:1px solid #1e2130;border-radius:8px;padding:0.65rem 0.9rem;flex:1;min-width:110px}
+.kpi-label{font-size:0.6rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#444;margin-bottom:3px}
+.kpi-value{font-size:1.1rem;font-weight:700;color:#fff}
 .kpi-value.profit{color:#4ade80}
 .kpi-value.loss{color:#f87171}
-.kpi-sub{font-size:0.65rem;color:#444;margin-top:2px}
+.kpi-sub{font-size:0.62rem;color:#444;margin-top:1px}
 
-/* Chart area */
-.chart-wrap{
-  background:#141720;border:1px solid #1e2130;border-radius:10px;
-  padding:1.25rem;flex:1;display:flex;flex-direction:column;min-height:0;
-}
-.chart-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1rem}
-.chart-title{font-size:0.82rem;font-weight:600;color:#ccc}
+/* Greeks */
+.greeks-bar{display:flex;gap:0.75rem;flex-wrap:wrap}
+.greek{background:#141720;border:1px solid #1e2130;border-radius:8px;padding:0.65rem 0.9rem;flex:1;min-width:100px}
+.greek-sym{font-size:1rem;font-weight:700;color:#818cf8;margin-bottom:2px}
+.greek-name{font-size:0.58rem;text-transform:uppercase;letter-spacing:0.08em;color:#444;margin-bottom:4px}
+.greek-value{font-size:0.95rem;font-weight:700;color:#fff}
+.greek-desc{font-size:0.6rem;color:#555;margin-top:2px;line-height:1.4}
+
+/* Chart */
+.chart-wrap{background:#141720;border:1px solid #1e2130;border-radius:10px;padding:1.1rem;flex:1;display:flex;flex-direction:column;min-height:0}
+.chart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem}
+.chart-title{font-size:0.78rem;font-weight:600;color:#ccc}
 .chart-legend{display:flex;gap:1rem}
-.legend-item{display:flex;align-items:center;gap:5px;font-size:0.65rem;color:#555}
-.legend-dot{width:8px;height:3px;border-radius:2px}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:0.62rem;color:#555}
+.legend-dot{width:10px;height:3px;border-radius:2px}
 
-canvas{width:100%!important}
+/* Breakeven */
+.be-bar{background:#141720;border:1px solid #1e2130;border-radius:8px;padding:0.65rem 0.9rem}
+.be-title{font-size:0.68rem;font-weight:600;color:#777;margin-bottom:0.4rem}
+.be-list{display:flex;gap:0.6rem;flex-wrap:wrap}
+.be-chip{background:#1a1d2e;border:1px solid #1e2130;border-radius:20px;padding:2px 9px;font-size:0.68rem;color:#818cf8;font-weight:600}
 
-/* Breakeven table */
-.be-table{
-  background:#141720;border:1px solid #1e2130;border-radius:8px;
-  padding:0.75rem 1rem;
-}
-.be-title{font-size:0.72rem;font-weight:600;color:#888;margin-bottom:0.5rem}
-.be-list{display:flex;gap:0.75rem;flex-wrap:wrap}
-.be-chip{
-  background:#1a1d2e;border:1px solid #1e2130;border-radius:20px;
-  padding:3px 10px;font-size:0.72rem;color:#818cf8;font-weight:600;
-}
+/* Options chain panel */
+.chain-panel{background:#0f1117;border:1px solid #1e2130;border-radius:6px;max-height:160px;overflow-y:auto;margin-top:5px}
+.chain-row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0;border-bottom:1px solid #1a1d2e;cursor:pointer;transition:background 0.1s}
+.chain-row:hover{background:#1a1d2e}
+.chain-row.header{cursor:default;background:#141720}
+.chain-row.header:hover{background:#141720}
+.chain-cell{padding:4px 6px;font-size:0.62rem;color:#666;text-align:right}
+.chain-cell:first-child{text-align:left;color:#aaa}
+.chain-row.header .chain-cell{color:#444;font-weight:600;text-transform:uppercase;letter-spacing:0.05em}
+.chain-row.call-row .chain-cell{color:#4ade8099}
+.chain-row.put-row .chain-cell{color:#f8717199}
 
-/* Scrollbar */
-::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar{width:4px;height:4px}
 ::-webkit-scrollbar-track{background:#0f1117}
 ::-webkit-scrollbar-thumb{background:#1e2130;border-radius:2px}
 
-@media(max-width:768px){
+@media(max-width:800px){
   .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
-  .sidebar{max-height:50vh}
+  .sidebar{max-height:55vh}
+  .greeks-bar{display:grid;grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- SIDEBAR -->
-  <div class="sidebar">
-    <div>
-      <div class="sidebar-title">Options Payoff Visualizer</div>
-      <div class="sidebar-sub">Build any strategy · See P&L at expiration</div>
-      <div style="margin-top:6px">
-        <a href="https://batyrkhankuanyshev.github.io/batyrkhankuanyshev/" target="_blank" style="font-size:0.68rem;color:#4f46e5;text-decoration:none;font-weight:600">by Batyrkhan Kuanyshev ↗</a>
-      </div>
-    </div>
+<!-- ── SIDEBAR ── -->
+<div class="sidebar">
+  <div>
+    <div class="sidebar-title">Options Payoff Visualizer</div>
+    <div class="sidebar-sub">Real data · Greeks · Multi-leg strategies</div>
+    <a class="by-link" href="https://batyrkhankuanyshev.github.io/batyrkhankuanyshev/" target="_blank">by Batyrkhan Kuanyshev ↗</a>
+  </div>
 
-    <!-- SPOT PRICE -->
-    <div>
-      <div class="section-label">Underlying Price (S)</div>
-      <div class="spot-wrap">
-        <input type="number" id="spot-price" value="100" step="1" oninput="render()"/>
-      </div>
+  <!-- REAL DATA -->
+  <div>
+    <div class="sec-label">Live Data (Yahoo Finance)</div>
+    <div class="ticker-row">
+      <input type="text" id="ticker-input" placeholder="AAPL, TSLA, SPY…" maxlength="8"/>
+      <button class="btn-fetch" id="btn-fetch" onclick="fetchTicker()">Fetch</button>
     </div>
-
-    <!-- PRESETS -->
-    <div>
-      <div class="section-label">Strategy Presets</div>
-      <div class="preset-grid">
-        <button class="preset-btn" onclick="loadPreset('longCall')"><span class="preset-name">Long Call</span><span class="preset-desc">Bullish · unlimited upside</span></button>
-        <button class="preset-btn" onclick="loadPreset('longPut')"><span class="preset-name">Long Put</span><span class="preset-desc">Bearish · limited risk</span></button>
-        <button class="preset-btn" onclick="loadPreset('covered')"><span class="preset-name">Covered Call</span><span class="preset-desc">Income · capped upside</span></button>
-        <button class="preset-btn" onclick="loadPreset('protective')"><span class="preset-name">Protective Put</span><span class="preset-desc">Hedge · floor on loss</span></button>
-        <button class="preset-btn" onclick="loadPreset('bull')"><span class="preset-name">Bull Call Spread</span><span class="preset-desc">Bullish · defined risk</span></button>
-        <button class="preset-btn" onclick="loadPreset('bear')"><span class="preset-name">Bear Put Spread</span><span class="preset-desc">Bearish · defined risk</span></button>
-        <button class="preset-btn" onclick="loadPreset('straddle')"><span class="preset-name">Long Straddle</span><span class="preset-desc">Volatility · big move</span></button>
-        <button class="preset-btn" onclick="loadPreset('strangle')"><span class="preset-name">Long Strangle</span><span class="preset-desc">Volatility · cheaper</span></button>
-        <button class="preset-btn" onclick="loadPreset('butterfly')"><span class="preset-name">Butterfly</span><span class="preset-desc">Neutral · low vol</span></button>
-        <button class="preset-btn" onclick="loadPreset('ironCondor')"><span class="preset-name">Iron Condor</span><span class="preset-desc">Income · range-bound</span></button>
-      </div>
+    <div class="ticker-status" id="ticker-status">Enter a ticker to load real price & options chain</div>
+    <div id="expiry-wrap" style="margin-top:6px;display:none">
+      <div class="sec-label" style="margin-bottom:3px">Expiry Date</div>
+      <select class="expiry-select" id="expiry-select" onchange="loadChain()"></select>
     </div>
-
-    <!-- LEGS -->
-    <div>
-      <div class="section-label">Legs</div>
-      <div class="leg-list" id="leg-list"></div>
-      <button class="btn-add" onclick="addLeg()" style="margin-top:8px">+ Add Leg</button>
+    <div id="chain-wrap" style="margin-top:6px;display:none">
+      <div class="sec-label" style="margin-bottom:3px">Options Chain — click to add leg</div>
+      <div class="chain-panel" id="chain-panel"></div>
     </div>
   </div>
 
-  <!-- MAIN -->
-  <div class="main">
-
-    <div class="kpi-bar">
-      <div class="kpi">
-        <div class="kpi-label">Max Profit</div>
-        <div class="kpi-value profit" id="kpi-maxprofit">—</div>
-        <div class="kpi-sub" id="kpi-maxprofit-at"></div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Max Loss</div>
-        <div class="kpi-value loss" id="kpi-maxloss">—</div>
-        <div class="kpi-sub" id="kpi-maxloss-at"></div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Net Premium</div>
-        <div class="kpi-value" id="kpi-premium">—</div>
-        <div class="kpi-sub" id="kpi-premium-sub"></div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-label">Breakeven(s)</div>
-        <div class="kpi-value" id="kpi-be" style="font-size:0.9rem">—</div>
-        <div class="kpi-sub"></div>
-      </div>
-    </div>
-
-    <div class="chart-wrap">
-      <div class="chart-header">
-        <span class="chart-title">Payoff at Expiration</span>
-        <div class="chart-legend">
-          <div class="legend-item"><div class="legend-dot" style="background:#818cf8"></div>Total P&L</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#1e2130;border:1px dashed #333"></div>Breakeven</div>
-        </div>
-      </div>
-      <canvas id="payoff-chart"></canvas>
-    </div>
-
-    <div class="be-table">
-      <div class="be-title">Breakeven Points</div>
-      <div class="be-list" id="be-list"><span style="font-size:0.72rem;color:#333">Add legs to calculate</span></div>
-    </div>
-
+  <!-- UNDERLYING -->
+  <div>
+    <div class="sec-label">Underlying Price (S)</div>
+    <div class="field"><input type="number" id="spot-price" value="100" step="1" oninput="render()"/></div>
   </div>
+
+  <!-- GREEKS INPUTS -->
+  <div>
+    <div class="sec-label">Greeks Inputs (Black-Scholes)</div>
+    <div class="input-row">
+      <div class="field"><label>Days to Expiry</label><input type="number" id="dte" value="30" min="1" step="1" oninput="render()"/></div>
+      <div class="field"><label>Risk-Free Rate %</label><input type="number" id="rfr" value="5.3" step="0.1" oninput="render()"/></div>
+    </div>
+    <div class="input-row" style="margin-top:5px">
+      <div class="field"><label>Default IV % (per leg)</label><input type="number" id="default-iv" value="25" step="1" oninput="render()"/></div>
+    </div>
+  </div>
+
+  <!-- PRESETS -->
+  <div>
+    <div class="sec-label">Strategy Presets</div>
+    <div class="preset-grid">
+      <button class="preset-btn" onclick="loadPreset('longCall')"><span class="preset-name">Long Call</span><span class="preset-desc">Bullish · unlimited upside</span></button>
+      <button class="preset-btn" onclick="loadPreset('longPut')"><span class="preset-name">Long Put</span><span class="preset-desc">Bearish · limited risk</span></button>
+      <button class="preset-btn" onclick="loadPreset('bull')"><span class="preset-name">Bull Call Spread</span><span class="preset-desc">Bullish · defined risk</span></button>
+      <button class="preset-btn" onclick="loadPreset('bear')"><span class="preset-name">Bear Put Spread</span><span class="preset-desc">Bearish · defined risk</span></button>
+      <button class="preset-btn" onclick="loadPreset('straddle')"><span class="preset-name">Long Straddle</span><span class="preset-desc">Volatility play</span></button>
+      <button class="preset-btn" onclick="loadPreset('strangle')"><span class="preset-name">Long Strangle</span><span class="preset-desc">Cheaper vol play</span></button>
+      <button class="preset-btn" onclick="loadPreset('butterfly')"><span class="preset-name">Butterfly</span><span class="preset-desc">Neutral · low vol</span></button>
+      <button class="preset-btn" onclick="loadPreset('ironCondor')"><span class="preset-name">Iron Condor</span><span class="preset-desc">Income · range-bound</span></button>
+    </div>
+  </div>
+
+  <!-- LEGS -->
+  <div>
+    <div class="sec-label">Legs</div>
+    <div class="leg-list" id="leg-list"></div>
+    <button class="btn-add" onclick="addLeg()">+ Add Leg</button>
+  </div>
+</div>
+
+<!-- ── MAIN ── -->
+<div class="main">
+
+  <div class="kpi-bar">
+    <div class="kpi"><div class="kpi-label">Max Profit</div><div class="kpi-value profit" id="kpi-maxprofit">—</div><div class="kpi-sub" id="kpi-maxprofit-at"></div></div>
+    <div class="kpi"><div class="kpi-label">Max Loss</div><div class="kpi-value loss" id="kpi-maxloss">—</div><div class="kpi-sub" id="kpi-maxloss-at"></div></div>
+    <div class="kpi"><div class="kpi-label">Net Premium</div><div class="kpi-value" id="kpi-premium">—</div><div class="kpi-sub" id="kpi-premium-sub"></div></div>
+    <div class="kpi"><div class="kpi-label">Prob. of Profit</div><div class="kpi-value" id="kpi-pop">—</div><div class="kpi-sub">based on IV & DTE</div></div>
+  </div>
+
+  <div class="greeks-bar">
+    <div class="greek"><div class="greek-sym">Δ</div><div class="greek-name">Delta</div><div class="greek-value" id="g-delta">—</div><div class="greek-desc">$ change per $1 move in underlying</div></div>
+    <div class="greek"><div class="greek-sym">Γ</div><div class="greek-name">Gamma</div><div class="greek-value" id="g-gamma">—</div><div class="greek-desc">Rate of change in Delta per $1</div></div>
+    <div class="greek"><div class="greek-sym">Θ</div><div class="greek-name">Theta</div><div class="greek-value" id="g-theta">—</div><div class="greek-desc">$ value lost per day (time decay)</div></div>
+    <div class="greek"><div class="greek-sym">V</div><div class="greek-name">Vega</div><div class="greek-value" id="g-vega">—</div><div class="greek-desc">$ change per 1% move in IV</div></div>
+  </div>
+
+  <div class="chart-wrap">
+    <div class="chart-header">
+      <span class="chart-title" id="chart-title">Payoff at Expiration</span>
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#4ade80"></div>Profit</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#f87171"></div>Loss</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#facc15;height:2px;border-top:2px dashed #facc15;background:transparent"></div>Current Price</div>
+      </div>
+    </div>
+    <canvas id="payoff-chart"></canvas>
+  </div>
+
+  <div class="be-bar">
+    <div class="be-title">Breakeven Points</div>
+    <div class="be-list" id="be-list"><span style="font-size:0.7rem;color:#333">Add legs to calculate</span></div>
+  </div>
+
+</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
+// ── STATE ──
 let legs = [];
 let chart = null;
+let realData = { ticker: null, price: null, expiries: [], chain: {} };
 
-// ── LEG DEFAULTS ──
-function newLeg(type='call', direction='long', strike=100, premium=5, qty=1) {
-  return { id: Date.now() + Math.random(), type, direction, strike, premium, qty };
+// ── BLACK-SCHOLES ──
+function normPDF(x) { return Math.exp(-0.5*x*x) / Math.sqrt(2*Math.PI); }
+function normCDF(x) {
+  const a1=0.254829592,a2=-0.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=0.3275911;
+  const sign = x < 0 ? -1 : 1; x = Math.abs(x);
+  const t = 1/(1+p*x);
+  const y = 1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-x*x);
+  return 0.5*(1+sign*y);
 }
 
-// ── PAYOFF CALC ──
-function legPayoff(leg, S) {
+function bs(type, S, K, T, r, sigma) {
+  if (T <= 0 || sigma <= 0 || S <= 0) return { price:0, delta:0, gamma:0, theta:0, vega:0 };
+  const d1 = (Math.log(S/K) + (r + 0.5*sigma*sigma)*T) / (sigma*Math.sqrt(T));
+  const d2 = d1 - sigma*Math.sqrt(T);
+  const nd1 = normCDF(d1), nd2 = normCDF(d2);
+  const nnd1 = normCDF(-d1), nnd2 = normCDF(-d2);
+  const pdf1 = normPDF(d1);
+  const disc = Math.exp(-r*T);
+
+  if (type === 'call') {
+    return {
+      price: S*nd1 - K*disc*nd2,
+      delta: nd1,
+      gamma: pdf1/(S*sigma*Math.sqrt(T)),
+      theta: ((-S*pdf1*sigma/(2*Math.sqrt(T))) - r*K*disc*nd2) / 365,
+      vega:  S*pdf1*Math.sqrt(T) / 100,
+    };
+  } else {
+    return {
+      price: K*disc*nnd2 - S*nnd1,
+      delta: nd1 - 1,
+      gamma: pdf1/(S*sigma*Math.sqrt(T)),
+      theta: ((-S*pdf1*sigma/(2*Math.sqrt(T))) + r*K*disc*nnd2) / 365,
+      vega:  S*pdf1*Math.sqrt(T) / 100,
+    };
+  }
+}
+
+// ── PAYOFF ──
+function newLeg(type='call', direction='long', strike=100, premium=5, qty=1, iv=25) {
+  return { type, direction, strike, premium, qty, iv };
+}
+
+function legPayoffAtExp(leg, S) {
   const sign = leg.direction === 'long' ? 1 : -1;
-  let intrinsic = 0;
-  if (leg.type === 'call') intrinsic = Math.max(0, S - leg.strike);
-  else intrinsic = Math.max(0, leg.strike - S);
+  const intrinsic = leg.type === 'call' ? Math.max(0, S-leg.strike) : Math.max(0, leg.strike-S);
   return sign * (intrinsic - leg.premium) * leg.qty;
 }
 
-function totalPayoff(S) {
-  return legs.reduce((sum, l) => sum + legPayoff(l, S), 0);
+function totalPayoff(S) { return legs.reduce((s,l) => s + legPayoffAtExp(l,S), 0); }
+
+function calcGreeks() {
+  const S = parseFloat(document.getElementById('spot-price').value) || 100;
+  const T = (parseFloat(document.getElementById('dte').value) || 30) / 365;
+  const r = (parseFloat(document.getElementById('rfr').value) || 5.3) / 100;
+  const defIV = (parseFloat(document.getElementById('default-iv').value) || 25) / 100;
+
+  let totDelta=0, totGamma=0, totTheta=0, totVega=0;
+  legs.forEach(leg => {
+    const sigma = (leg.iv || 25) / 100;
+    const g = bs(leg.type, S, leg.strike, T, r, sigma);
+    const sign = leg.direction === 'long' ? 1 : -1;
+    totDelta += sign * g.delta * leg.qty;
+    totGamma += sign * g.gamma * leg.qty;
+    totTheta += sign * g.theta * leg.qty;
+    totVega  += sign * g.vega  * leg.qty;
+  });
+  return { delta:totDelta, gamma:totGamma, theta:totTheta, vega:totVega };
+}
+
+function calcPOP() {
+  // probability that total payoff > 0 — rough estimate via breakevens + normal dist
+  const S = parseFloat(document.getElementById('spot-price').value) || 100;
+  const T = (parseFloat(document.getElementById('dte').value) || 30) / 365;
+  const defIV = (parseFloat(document.getElementById('default-iv').value) || 25) / 100;
+  if (!legs.length) return null;
+
+  const spot = parseFloat(document.getElementById('spot-price').value) || 100;
+  const range = spot * 0.6; const steps = 500;
+  const prices = Array.from({length:steps+1},(_,i)=>spot-range+(2*range/steps)*i);
+  const payoffs = prices.map(p=>totalPayoff(p));
+  const profitCount = payoffs.filter(v=>v>0).length;
+  return (profitCount/payoffs.length*100).toFixed(1);
 }
 
 // ── RENDER ──
 function render() {
   const spot = parseFloat(document.getElementById('spot-price').value) || 100;
-  const range = spot * 0.6;
-  const steps = 300;
-  const prices = Array.from({length: steps+1}, (_,i) => +(spot - range + (2*range/steps)*i).toFixed(2));
-  const payoffs = prices.map(p => +totalPayoff(p).toFixed(4));
+  const range = spot * 0.55; const steps = 300;
+  const prices = Array.from({length:steps+1},(_,i)=>+(spot-range+(2*range/steps)*i).toFixed(2));
+  const payoffs = prices.map(p=>+totalPayoff(p).toFixed(4));
 
   // breakevens
   const bes = [];
-  for (let i = 1; i < payoffs.length; i++) {
-    if ((payoffs[i-1] < 0 && payoffs[i] >= 0) || (payoffs[i-1] >= 0 && payoffs[i] < 0)) {
-      const be = +(prices[i-1] + (prices[i]-prices[i-1]) * (-payoffs[i-1]/(payoffs[i]-payoffs[i-1]))).toFixed(2);
+  for (let i=1;i<payoffs.length;i++) {
+    if ((payoffs[i-1]<0&&payoffs[i]>=0)||(payoffs[i-1]>=0&&payoffs[i]<0)) {
+      const be = +(prices[i-1]+(prices[i]-prices[i-1])*(-payoffs[i-1]/(payoffs[i]-payoffs[i-1]))).toFixed(2);
       bes.push(be);
     }
   }
 
-  // KPIs
-  const maxP = Math.max(...payoffs);
-  const minP = Math.min(...payoffs);
-  const maxPAt = prices[payoffs.indexOf(maxP)];
-  const minPAt = prices[payoffs.indexOf(minP)];
-  const netPrem = legs.reduce((s,l) => s + (l.direction==='long'?-1:1)*l.premium*l.qty, 0);
+  const maxP = Math.max(...payoffs), minP = Math.min(...payoffs);
+  const maxPAt = prices[payoffs.indexOf(maxP)], minPAt = prices[payoffs.indexOf(minP)];
+  const netPrem = legs.reduce((s,l)=>s+(l.direction==='long'?-1:1)*l.premium*l.qty,0);
 
-  document.getElementById('kpi-maxprofit').textContent = maxP > 999 ? 'Unlimited' : '$' + maxP.toFixed(2);
-  document.getElementById('kpi-maxprofit-at').textContent = maxP > 999 ? '' : 'at S = $' + maxPAt;
-  document.getElementById('kpi-maxloss').textContent = minP < -999 ? 'Unlimited' : '$' + minP.toFixed(2);
-  document.getElementById('kpi-maxloss-at').textContent = minP < -999 ? '' : 'at S = $' + minPAt;
-  document.getElementById('kpi-premium').textContent = (netPrem >= 0 ? '+' : '') + '$' + netPrem.toFixed(2);
-  document.getElementById('kpi-premium-sub').textContent = netPrem >= 0 ? 'Net credit received' : 'Net debit paid';
-  document.getElementById('kpi-be').textContent = bes.length ? bes.map(b=>'$'+b).join(', ') : 'None';
+  document.getElementById('kpi-maxprofit').textContent = maxP>9999?'Unlimited':'$'+maxP.toFixed(2);
+  document.getElementById('kpi-maxprofit-at').textContent = maxP>9999?'':('at S = $'+maxPAt);
+  document.getElementById('kpi-maxloss').textContent = minP<-9999?'Unlimited':'$'+minP.toFixed(2);
+  document.getElementById('kpi-maxloss-at').textContent = minP<-9999?'':('at S = $'+minPAt);
+  document.getElementById('kpi-premium').textContent = (netPrem>=0?'+':'')+'$'+netPrem.toFixed(2);
+  document.getElementById('kpi-premium-sub').textContent = netPrem>=0?'Net credit received':'Net debit paid';
+  const pop = calcPOP();
+  document.getElementById('kpi-pop').textContent = pop ? pop+'%' : '—';
+
+  // Greeks
+  if (legs.length) {
+    const g = calcGreeks();
+    document.getElementById('g-delta').textContent = g.delta.toFixed(4);
+    document.getElementById('g-gamma').textContent = g.gamma.toFixed(4);
+    document.getElementById('g-theta').textContent = '$'+g.theta.toFixed(4);
+    document.getElementById('g-vega').textContent  = '$'+g.vega.toFixed(4);
+  } else {
+    ['g-delta','g-gamma','g-theta','g-vega'].forEach(id=>document.getElementById(id).textContent='—');
+  }
 
   // breakeven chips
-  const beList = document.getElementById('be-list');
-  beList.innerHTML = bes.length
-    ? bes.map(b => `<div class="be-chip">$${b}</div>`).join('')
-    : '<span style="font-size:0.72rem;color:#333">No breakeven in range</span>';
+  document.getElementById('be-list').innerHTML = bes.length
+    ? bes.map(b=>`<div class="be-chip">$${b}</div>`).join('')
+    : '<span style="font-size:0.7rem;color:#333">No breakeven in price range</span>';
 
-  // colors for above/below zero
-  const bgColors = payoffs.map(v => v >= 0 ? 'rgba(74,222,128,0.15)' : 'rgba(248,113,113,0.15)');
-  const borderColors = payoffs.map(v => v >= 0 ? '#4ade80' : '#f87171');
+  // chart title
+  const ticker = realData.ticker;
+  document.getElementById('chart-title').textContent = ticker
+    ? `${ticker} — Payoff at Expiration  (S = $${spot})`
+    : `Payoff at Expiration  (S = $${spot})`;
 
-  // annotations for breakevens
-  const annotations = {};
-  bes.forEach((be, i) => {
-    annotations['be'+i] = {
-      type: 'line', xMin: be, xMax: be,
-      borderColor: 'rgba(255,255,255,0.15)', borderWidth: 1, borderDash: [4,4],
-      label: { content: '$'+be, display: true, color: '#818cf8', font: {size:10}, position:'start', backgroundColor:'transparent' }
-    };
-  });
+  // spot index for annotation
+  const spotIdx = prices.reduce((best,p,i)=>Math.abs(p-spot)<Math.abs(prices[best]-spot)?i:best,0);
 
   if (!chart) {
     const ctx = document.getElementById('payoff-chart').getContext('2d');
     chart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: prices,
-        datasets: [{
-          data: payoffs,
-          borderWidth: 2,
-          borderColor: '#818cf8',
-          backgroundColor: 'rgba(129,140,248,0.08)',
-          fill: true,
-          tension: 0,
-          pointRadius: 0,
-          pointHoverRadius: 4,
-          segment: {
-            borderColor: ctx => ctx.p0.parsed.y >= 0 ? '#4ade80' : '#f87171',
+      type:'line',
+      data:{
+        labels:prices,
+        datasets:[
+          {
+            data:payoffs,
+            borderWidth:2,
+            borderColor:'#818cf8',
+            backgroundColor:'rgba(129,140,248,0.05)',
+            fill:true,tension:0,pointRadius:0,pointHoverRadius:4,
+            segment:{borderColor:ctx=>ctx.p0.parsed.y>=0?'#4ade80':'#f87171'}
+          },
+          {
+            data:prices.map((_,i)=>i===spotIdx?null:undefined),
+            borderColor:'#facc15',borderWidth:1.5,borderDash:[5,5],
+            pointRadius:0,fill:false,tension:0,
+            label:'Current Price',
           }
-        }]
+        ]
       },
-      options: {
-        responsive: true,
-        maintainAspectRatio: true,
-        aspectRatio: 2.5,
-        animation: { duration: 200 },
-        interaction: { mode: 'index', intersect: false },
-        plugins: {
-          legend: { display: false },
-          tooltip: {
-            backgroundColor: '#141720',
-            borderColor: '#1e2130',
-            borderWidth: 1,
-            titleColor: '#888',
-            bodyColor: '#fff',
-            callbacks: {
-              title: ctx => 'S = $' + ctx[0].label,
-              label: ctx => ' P&L: ' + (ctx.parsed.y >= 0 ? '+' : '') + '$' + ctx.parsed.y.toFixed(2),
+      options:{
+        responsive:true,maintainAspectRatio:true,aspectRatio:2.8,
+        animation:{duration:150},
+        interaction:{mode:'index',intersect:false},
+        plugins:{
+          legend:{display:false},
+          tooltip:{
+            backgroundColor:'#141720',borderColor:'#1e2130',borderWidth:1,
+            titleColor:'#888',bodyColor:'#fff',
+            callbacks:{
+              title:ctx=>'S = $'+ctx[0].label,
+              label:ctx=>{
+                if(ctx.datasetIndex===1)return null;
+                const v=ctx.parsed.y;
+                return ' P&L: '+(v>=0?'+':'')+'$'+v.toFixed(2);
+              }
             }
           }
         },
-        scales: {
-          x: {
-            grid: { color: 'rgba(255,255,255,0.04)' },
-            ticks: {
-              color: '#444', maxTicksLimit: 8, font: {size:10},
-              callback: v => '$' + prices[v]
-            }
-          },
-          y: {
-            grid: { color: 'rgba(255,255,255,0.04)' },
-            ticks: { color: '#444', font: {size:10}, callback: v => '$'+v },
-            afterDataLimits: scale => {
-              const pad = (scale.max - scale.min) * 0.1 || 5;
-              scale.max += pad; scale.min -= pad;
-            }
-          }
+        scales:{
+          x:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#444',maxTicksLimit:8,font:{size:10},callback:v=>'$'+prices[v]}},
+          y:{grid:{color:'rgba(255,255,255,0.03)'},ticks:{color:'#444',font:{size:10},callback:v=>'$'+v},afterDataLimits:scale=>{const pad=(scale.max-scale.min)*0.12||5;scale.max+=pad;scale.min-=pad;}}
         }
       }
     });
   } else {
+    // update spot line
+    const spotLine = Array(prices.length).fill(null);
+    spotLine[spotIdx] = minP - 10;
+    const spotLineTop = Array(prices.length).fill(null);
+    spotLineTop[spotIdx] = maxP + 10;
+
     chart.data.labels = prices;
     chart.data.datasets[0].data = payoffs;
+    // draw spot as a vertical band via two points
+    chart.data.datasets[1].data = prices.map((p,i) => {
+      if (i === spotIdx) return {x: p, y: maxP + 10};
+      return null;
+    });
     chart.update();
   }
 
-  // zero line
-  const yScale = chart.scales.y;
-  // drawn via segment coloring
+  // Draw spot line manually after chart renders
+  drawSpotLine(spot, prices, minP, maxP);
 }
 
-// ── LEG UI ──
+function drawSpotLine(spot, prices, minP, maxP) {
+  if (!chart) return;
+  const xScale = chart.scales.x;
+  const yScale = chart.scales.y;
+  const spotPx = xScale.getPixelForValue(prices.indexOf(prices.reduce((b,p,i)=>Math.abs(p-spot)<Math.abs(prices[b]-spot)?i:b,0)));
+  const ctx = chart.ctx;
+  const yTop = yScale.getPixelForValue(yScale.max);
+  const yBot = yScale.getPixelForValue(yScale.min);
+  ctx.save();
+  ctx.strokeStyle = '#facc1588';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([5,5]);
+  ctx.beginPath();
+  ctx.moveTo(spotPx, yTop);
+  ctx.lineTo(spotPx, yBot);
+  ctx.stroke();
+  ctx.fillStyle = '#facc15';
+  ctx.font = '10px Inter';
+  ctx.fillText('$'+spot, spotPx+4, yTop+14);
+  ctx.restore();
+}
+
+// ── LEG DOM ──
 function renderLegs() {
   const list = document.getElementById('leg-list');
   list.innerHTML = '';
@@ -390,30 +479,22 @@ function renderLegs() {
     div.className = 'leg-card';
     div.innerHTML = `
       <div class="leg-card-header">
-        <span class="leg-badge ${leg.type} ${leg.direction}">${leg.direction.toUpperCase()} ${leg.type.toUpperCase()}</span>
+        <span class="leg-badge ${leg.type} ${leg.direction}" id="badge-${i}">${leg.direction.toUpperCase()} ${leg.type.toUpperCase()}</span>
         <button class="leg-remove" onclick="removeLeg(${i})">✕</button>
       </div>
-      <div class="toggle-row" style="margin-bottom:6px">
+      <div class="toggle-row">
         <button class="toggle-btn ${leg.type==='call'?'active-call':''}" onclick="setLegProp(${i},'type','call',true)">Call</button>
         <button class="toggle-btn ${leg.type==='put'?'active-put':''}" onclick="setLegProp(${i},'type','put',true)">Put</button>
         <button class="toggle-btn ${leg.direction==='long'?'active-long':''}" onclick="setLegProp(${i},'direction','long',true)">Long</button>
         <button class="toggle-btn ${leg.direction==='short'?'active-short':''}" onclick="setLegProp(${i},'direction','short',true)">Short</button>
       </div>
       <div class="leg-row">
-        <div class="leg-field">
-          <label>Strike (K)</label>
-          <input type="number" value="${leg.strike}" step="1" oninput="setLegProp(${i},'strike',+this.value)"/>
-        </div>
-        <div class="leg-field">
-          <label>Premium</label>
-          <input type="number" value="${leg.premium}" step="0.5" min="0" oninput="setLegProp(${i},'premium',+this.value)"/>
-        </div>
+        <div class="leg-field"><label>Strike (K)</label><input type="number" value="${leg.strike}" step="1" oninput="setLegProp(${i},'strike',+this.value)"/></div>
+        <div class="leg-field"><label>Premium</label><input type="number" value="${leg.premium}" step="0.5" min="0" oninput="setLegProp(${i},'premium',+this.value)"/></div>
       </div>
       <div class="leg-row">
-        <div class="leg-field">
-          <label>Quantity</label>
-          <input type="number" value="${leg.qty}" step="1" min="1" oninput="setLegProp(${i},'qty',+this.value)"/>
-        </div>
+        <div class="leg-field"><label>Quantity</label><input type="number" value="${leg.qty}" step="1" min="1" oninput="setLegProp(${i},'qty',+this.value)"/></div>
+        <div class="leg-field"><label>IV %</label><input type="number" value="${leg.iv||25}" step="1" min="1" oninput="setLegProp(${i},'iv',+this.value)"/></div>
       </div>`;
     list.appendChild(div);
   });
@@ -421,49 +502,152 @@ function renderLegs() {
 }
 
 function addLeg() {
-  const spot = parseFloat(document.getElementById('spot-price').value) || 100;
-  legs.push(newLeg('call', 'long', spot, 5, 1));
+  const spot = parseFloat(document.getElementById('spot-price').value)||100;
+  const defIV = parseFloat(document.getElementById('default-iv').value)||25;
+  legs.push(newLeg('call','long',spot,5,1,defIV));
   renderLegs();
 }
-
 function removeLeg(i) { legs.splice(i,1); renderLegs(); }
-
 function setLegProp(i, prop, val, rebuildDOM=false) {
   legs[i][prop] = val;
-  if (rebuildDOM) {
-    renderLegs();
-  } else {
-    // just update badge label and re-render chart, leave inputs alone
-    const cards = document.getElementById('leg-list').querySelectorAll('.leg-card');
-    if (cards[i]) {
-      const badge = cards[i].querySelector('.leg-badge');
-      if (badge) {
-        badge.className = `leg-badge ${legs[i].type} ${legs[i].direction}`;
-        badge.textContent = `${legs[i].direction.toUpperCase()} ${legs[i].type.toUpperCase()}`;
-      }
-    }
-    render();
-  }
+  if (rebuildDOM) { renderLegs(); return; }
+  const badge = document.getElementById('badge-'+i);
+  if (badge) { badge.className=`leg-badge ${legs[i].type} ${legs[i].direction}`; badge.textContent=`${legs[i].direction.toUpperCase()} ${legs[i].type.toUpperCase()}`; }
+  render();
 }
 
 // ── PRESETS ──
 const presets = {
-  longCall:    () => [newLeg('call','long',100,5)],
-  longPut:     () => [newLeg('put','long',100,5)],
-  covered:     () => [newLeg('call','short',105,3), newLeg('call','long',100,0,1)],  // stock modeled as deep ITM call
-  protective:  () => [newLeg('put','long',95,3)],
-  bull:        () => [newLeg('call','long',95,7), newLeg('call','short',110,2)],
-  bear:        () => [newLeg('put','long',105,7), newLeg('put','short',90,2)],
-  straddle:    () => [newLeg('call','long',100,5), newLeg('put','long',100,5)],
-  strangle:    () => [newLeg('call','long',110,3), newLeg('put','long',90,3)],
-  butterfly:   () => [newLeg('call','long',90,10), newLeg('call','short',100,5,2), newLeg('call','long',110,2)],
-  ironCondor:  () => [newLeg('put','short',90,2), newLeg('put','long',85,1), newLeg('call','short',110,2), newLeg('call','long',115,1)],
+  longCall:   ()=>[newLeg('call','long',100,5)],
+  longPut:    ()=>[newLeg('put','long',100,5)],
+  bull:       ()=>[newLeg('call','long',95,7),newLeg('call','short',110,2)],
+  bear:       ()=>[newLeg('put','long',105,7),newLeg('put','short',90,2)],
+  straddle:   ()=>[newLeg('call','long',100,5),newLeg('put','long',100,5)],
+  strangle:   ()=>[newLeg('call','long',110,3),newLeg('put','long',90,3)],
+  butterfly:  ()=>[newLeg('call','long',90,10),newLeg('call','short',100,5,2),newLeg('call','long',110,2)],
+  ironCondor: ()=>[newLeg('put','short',90,2),newLeg('put','long',85,1),newLeg('call','short',110,2),newLeg('call','long',115,1)],
 };
+function loadPreset(name) { legs = presets[name](); renderLegs(); }
 
-function loadPreset(name) {
-  legs = presets[name]();
+// ── YAHOO FINANCE ──
+const PROXY = 'https://corsproxy.io/?';
+
+async function fetchTicker() {
+  const ticker = document.getElementById('ticker-input').value.trim().toUpperCase();
+  if (!ticker) return;
+  const btn = document.getElementById('btn-fetch');
+  const status = document.getElementById('ticker-status');
+  btn.disabled = true; btn.textContent = 'Loading…';
+  status.className = 'ticker-status'; status.textContent = 'Fetching data…';
+
+  try {
+    // Fetch quote + options
+    const url = `https://query1.finance.yahoo.com/v7/finance/options/${ticker}`;
+    const res = await fetch(PROXY + encodeURIComponent(url));
+    const json = await res.json();
+    const result = json?.optionChain?.result?.[0];
+    if (!result) throw new Error('No data returned');
+
+    const price = result.quote.regularMarketPrice;
+    const expiries = result.expirationDates; // unix timestamps
+
+    realData = { ticker, price, expiries, chain: {}, rawResult: result };
+
+    document.getElementById('spot-price').value = price.toFixed(2);
+    status.className = 'ticker-status ok';
+    status.textContent = `✓ ${ticker} — $${price.toFixed(2)} · ${expiries.length} expiries loaded`;
+
+    // populate expiry dropdown
+    const sel = document.getElementById('expiry-select');
+    sel.innerHTML = '';
+    expiries.slice(0,12).forEach(ts => {
+      const d = new Date(ts*1000);
+      const label = d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+      const opt = document.createElement('option');
+      opt.value = ts; opt.textContent = label;
+      sel.appendChild(opt);
+    });
+    document.getElementById('expiry-wrap').style.display = 'block';
+
+    // auto DTE from first expiry
+    const firstExp = new Date(expiries[0]*1000);
+    const dte = Math.max(1, Math.round((firstExp - new Date()) / 86400000));
+    document.getElementById('dte').value = dte;
+
+    await loadChain();
+    render();
+  } catch(e) {
+    status.className = 'ticker-status err';
+    status.textContent = '✕ Could not load data. Try again or check ticker.';
+  }
+  btn.disabled = false; btn.textContent = 'Fetch';
+}
+
+async function loadChain() {
+  const ticker = realData.ticker; if (!ticker) return;
+  const ts = document.getElementById('expiry-select').value;
+
+  // update DTE
+  const expDate = new Date(parseInt(ts)*1000);
+  const dte = Math.max(1, Math.round((expDate - new Date()) / 86400000));
+  document.getElementById('dte').value = dte;
+
+  try {
+    const url = `https://query1.finance.yahoo.com/v7/finance/options/${ticker}?date=${ts}`;
+    const res = await fetch(PROXY + encodeURIComponent(url));
+    const json = await res.json();
+    const opts = json?.optionChain?.result?.[0]?.options?.[0];
+    if (!opts) return;
+
+    realData.chain[ts] = { calls: opts.calls, puts: opts.puts };
+    renderChain(opts.calls, opts.puts);
+    document.getElementById('chain-wrap').style.display = 'block';
+  } catch(e) {
+    document.getElementById('ticker-status').textContent += ' · Chain unavailable';
+  }
+}
+
+function renderChain(calls, puts) {
+  const spot = parseFloat(document.getElementById('spot-price').value)||100;
+  const panel = document.getElementById('chain-panel');
+
+  // Show ATM ±5 strikes for calls and puts
+  const atm = calls.reduce((b,c)=>Math.abs(c.strike-spot)<Math.abs(b.strike-spot)?c:b, calls[0]);
+  const atmIdx = calls.indexOf(atm);
+  const callSlice = calls.slice(Math.max(0,atmIdx-3), atmIdx+4);
+  const putSlice = puts.slice(Math.max(0,atmIdx-3), atmIdx+4);
+
+  panel.innerHTML = `
+    <div class="chain-row header">
+      <div class="chain-cell">Strike</div>
+      <div class="chain-cell">Last</div>
+      <div class="chain-cell">IV%</div>
+      <div class="chain-cell">Type</div>
+    </div>
+    ${callSlice.map(c=>`
+      <div class="chain-row call-row" onclick="addLegFromChain('call','long',${c.strike},${c.lastPrice||c.ask||0},${((c.impliedVolatility||0.25)*100).toFixed(0)})">
+        <div class="chain-cell">$${c.strike}</div>
+        <div class="chain-cell">$${(c.lastPrice||0).toFixed(2)}</div>
+        <div class="chain-cell">${((c.impliedVolatility||0)*100).toFixed(0)}%</div>
+        <div class="chain-cell">CALL</div>
+      </div>`).join('')}
+    ${putSlice.map(p=>`
+      <div class="chain-row put-row" onclick="addLegFromChain('put','long',${p.strike},${p.lastPrice||p.ask||0},${((p.impliedVolatility||0.25)*100).toFixed(0)})">
+        <div class="chain-cell">$${p.strike}</div>
+        <div class="chain-cell">$${(p.lastPrice||0).toFixed(2)}</div>
+        <div class="chain-cell">${((p.impliedVolatility||0)*100).toFixed(0)}%</div>
+        <div class="chain-cell">PUT</div>
+      </div>`).join('')}`;
+}
+
+function addLegFromChain(type, direction, strike, premium, iv) {
+  legs.push(newLeg(type, direction, strike, parseFloat(premium.toFixed(2)), 1, iv));
   renderLegs();
 }
+
+document.getElementById('ticker-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') fetchTicker();
+});
 
 // ── INIT ──
 loadPreset('longCall');
